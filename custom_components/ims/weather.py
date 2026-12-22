@@ -4,6 +4,8 @@ import logging
 from typing import Any
 
 from homeassistant.components.weather import (
+    ATTR_CONDITION_CLEAR_NIGHT,
+    ATTR_CONDITION_SUNNY,
     # PLATFORM_SCHEMA,
     Forecast,
     WeatherEntity,
@@ -19,6 +21,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.sun import is_up
 from homeassistant.helpers.typing import DiscoveryInfoType
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -256,6 +259,7 @@ class IMSWeather(CoordinatorEntity[WeatherUpdateCoordinator], WeatherEntity):
             date_str,
             data.current_weather.weather_code,
             "%Y-%m-%d %H:%M:%S",
+            hass=self.hass,
         )
 
         condition = WEATHER_CODE_TO_CONDITION.get(str(weather_code))
@@ -265,6 +269,11 @@ class IMSWeather(CoordinatorEntity[WeatherUpdateCoordinator], WeatherEntity):
                 condition = WEATHER_CODE_TO_CONDITION.get(
                     str(forecast_days[0].weather_code)
                 )
+        # Map SUNNY to CLEAR_NIGHT when it's night (uses sun position, not fixed hours)
+        if condition == ATTR_CONDITION_SUNNY and self.hass and (
+            not is_up(self.hass)
+        ):
+            condition = ATTR_CONDITION_CLEAR_NIGHT
         return condition
 
     @property
@@ -335,7 +344,7 @@ class IMSWeather(CoordinatorEntity[WeatherUpdateCoordinator], WeatherEntity):
                             last_weather_code = daily_forecast.weather_code
 
                     hourly_weather_code = get_hourly_weather_icon(
-                        hourly_forecast.hour, last_weather_code
+                        hourly_forecast.hour, last_weather_code, hass=self.hass
                     )
 
                     data.append(
