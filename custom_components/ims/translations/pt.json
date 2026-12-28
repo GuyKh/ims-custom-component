@@ -83,13 +83,17 @@
             "ims_weather_warnings_en": {
                 "name": "Alertas meteorológicos",
                 "state_attributes": {
-                    "warnings": { "name": "Alertas" }
+                    "warnings": {
+                        "name": "Alertas"
+                    }
                 }
             },
             "ims_weather_warnings_he": {
                 "name": "Alertas meteorológicos",
                 "state_attributes": {
-                    "warnings": { "name": "Alertas" }
+                    "warnings": {
+                        "name": "Alertas"
+                    }
                 }
             }
         },
@@ -196,6 +200,22 @@
                     "high": "Alto",
                     "moderate": "Moderado",
                     "low": "Baixo"
+                }
+            },
+            "ims_weather_warnings_en": {
+                "name": "Avisos meteorológicos",
+                "state_attributes": {
+                    "warnings": {
+                        "name": "Avisos"
+                    }
+                }
+            },
+            "ims_weather_warnings_he": {
+                "name": "אזהרות מז\"א",
+                "state_attributes": {
+                    "warnings": {
+                        "name": "אזהרות"
+                    }
                 }
             }
         }
